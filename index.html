@@ -104,7 +104,7 @@ function fx(x,d){
   }
   return a.toFixed(d);
 }
-function sg(x,d){return ((x<0||Object.is(x,-0))?"-":"+")+fx(x,d);}
+function sg(x,d){const t=fx(x,d);return ((x<0&&/[1-9]/.test(t))?"-":"+")+t;} // 丸めて0になる値は符号を「+」に揃える（PC2）
 function format(r){
   return [
     ["A-1",sg(r.A1,2)+"c"],
